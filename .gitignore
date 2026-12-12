@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+blob-report/
+test-results/
+playwright/.auth/
+*.tgz
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/

@@ -1,0 +1,91 @@
+{
+  "name": "@classytic/ui-testkit",
+  "version": "0.1.0",
+  "description": "Shared Playwright configuration, fixtures, diagnostics, and identity helpers for Classytic web applications.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/classytic/ui-testkit.git"
+  },
+  "homepage": "https://github.com/classytic/ui-testkit#readme",
+  "bugs": "https://github.com/classytic/ui-testkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./auth": {
+      "types": "./dist/auth.d.mts",
+      "default": "./dist/auth.mjs"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures.d.mts",
+      "default": "./dist/fixtures.mjs"
+    },
+    "./identity": {
+      "types": "./dist/identity.d.mts",
+      "default": "./dist/identity.mjs"
+    },
+    "./next": {
+      "types": "./dist/next.d.mts",
+      "default": "./dist/next.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ui-testkit": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src/ test/",
+    "lint:fix": "biome check --write src/ test/",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build && pnpm run pack:check && pnpm run typecheck:dist && pnpm run lint:package",
+    "pack:check": "publint",
+    "changeset": "changeset",
+    "lint:package": "publint --strict --pack pnpm && pnpm pack --out node_modules/.cache/lint-package.tgz && attw node_modules/.cache/lint-package.tgz --profile esm-only",
+    "lint:dependencies": "knip && knip --production",
+    "typecheck:dist": "node tests/dist-check/run.mjs"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.62.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@biomejs/biome": "catalog:",
+    "@changesets/cli": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "knip": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "ui-testing",
+    "e2e",
+    "classytic"
+  ],
+  "license": "MIT",
+  "author": "Classytic",
+  "packageManager": "pnpm@12.28.0"
+}

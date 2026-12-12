@@ -1,0 +1,5 @@
+{
+  // comments are allowed, as in a real tsconfig; a glob in a string is not one
+  "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] } /* block comment */ },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+}
